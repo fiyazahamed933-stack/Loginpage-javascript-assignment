@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page </title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+      <link rel="icon" href="C:\javascript\microsoft-todo-2019.jpg " >  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="bg-">
+     <header >
+    <div class="bg-primary p-3">
+        <nav>
+            <h2>
+                Login Page 
+            </h2>
+            
+            
+
+        </nav>
+    </div>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+ <div class="   d-flex justify-content-center    ">
+   
+    <div class=" mt-5   w-50    p-4    " >
+        
+       
+        
+        <form id="form" class=  "  form-control  bg-primary     ">
+            <div class="card  ">
+                 
+                <div class="card-body text-primary  ">
+                    <h4>Account Login </h4>
+                    <div class="">
+                <label for=" "> Username </label>
+                <div class="row">
+                    <div class="col">
+                        <input type="text" id="username" placeholder="john kumar" class="form-control  ">
+                        <div class=" d-flex justify-content-end">
+                            <small class="text-danger"> </small>
+                        <a> </a>
+
+                        </div>
+                        
+                    </div>
+                    <div class="col-auto">
+                         
+
+                    </div>
+                </div>
+                
+             
+
+            </div>
+            <div>
+                <label for=" "> Gmail :
+                </label>
+                <div class="row">
+                    <div class="col">
+                        <input type="email" id="gamil" placeholder="john kumar" class="form-control" >
+                        <div class=" d-flex justify-content-end">
+                            <small class="text-danger"> </small>
+                        <a> </a>
+
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                           
+
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <label for=" "> Password : </label>
+                <div class="row">
+                    <div class="col">
+                        <input type="password" id="Password" placeholder="john kumar" class="form-control" pattern="[0-9]{8}"
+        title="Password must contain exactly 8 digits" >
+                        <div class=" d-flex justify-content-end">
+                            <small class="text-danger"> </small>
+                        <a> </a>
+
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                              
+                
+
+                    </div>
+                </div>
+            </div>
+            <div>
+                <label for=" "> comfirm Password  </label>
+                 <div class="row ">
+                    <div class="col">
+                        <input type="password" id="cpassword" placeholder="john kumar" class="form-control">
+                        <div class=" d-flex justify-content-end">
+                            <small class="text-danger"> </small>
+                        <a> </a>
+
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                           
+                    </div>
+                </div>
+
+            </div>
+            <div class=" d-flex justify-content-center mt-3">
+                <button class="btn btn-primary"> summit </button>
+            </div>
+
+                </div>
+            </div>
+            
+        </form>
+    </div>
+    
+ </div>
+ <SCRipt>
+
+    const form = document.getElementById("form")
+    const username = document.getElementById("username")
+    const Gmail = document.getElementById("gamil")
+    const Password = document.getElementById("Password")
+    const cpassword = document.getElementById("cpassword")
+
+    form.addEventListener('submit',e =>{
+        e.preventDefault();
+        checkvalue();
+
+
+    });
+    
+    function checkvalue(){
+
+        var unsernamevalue  = username.value.trim();
+        var gmalvalue =  Gmail.value.trim();
+        var Passwordvalue = Password.value.trim();
+        var cpasswordvalue = cpassword.value.trim();
+
+    
+  
+    if (unsernamevalue === "") {
+        setError( username , " Please enter your username." ) 
+        alert("error")
+
+
+    }
+    else {
+
+        setSuccess(username);
+
+    }
+
+    if (gmalvalue === "") {
+        setError( Gmail , " Please enter your Gmail " ) 
+
+
+    }
+
+    
+    else {
+
+        setSuccess(Gmail);
+
+    }
+
+    if (Passwordvalue === "") {
+        setError( Password , " Please enter your Password" ) 
+
+
+    }
+    else {
+
+        setSuccess(Password);
+
+    }
+
+    if (cpasswordvalue === "" ) {
+        setError( cpassword, " plese enter your password " ) 
+
+
+
+    }
+    else if( Passwordvalue  !== cpasswordvalue ){
+         setError( cpassword , " Please enter your  SAME Password" )
+
+    }
+
+    else {
+
+        setSuccess(cpassword);
+
+    }
+
+    function setSuccess(input){
+    const formc = input.parentElement;
+    const small = formc.querySelector('small');
+    const a = formc.querySelector('a');
+
+    small.innerText = "";  
+    small.className = "";
+    a.innerText = "done";
+    a.className = "bi bi-check-circle-fill text-success "
+    }
+
+    function setError(input, message){
+    const formc = input.parentElement;
+    const small = formc.querySelector('small')
+    const a = formc.querySelector('a')
+    small.className = "bi bi-x-circle-fill text-danger"
+
+    small.innerText = message;
+ 
+    a.innerText = "";
+    a.className = "";
+    }
+        
+    
+         
+    
+    
+    
+
+
+
+
+    function ismail(Gmail){
+        return /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}(\.[0-9]{1,3}){3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(Gmail);
+    }
+    
+
+
+    }
+ </SCRipt>
+ 
+
+    
+    
+</body>
+</html>
